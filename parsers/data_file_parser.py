@@ -24,7 +24,7 @@ def _describe_dataframe(df, filepath: str, sheet_name: str = None) -> dict:
     chunk = {
         "text": f"Data file {label} has {stats['row_count']} rows and "
                 f"{stats['column_count']} columns. Columns: {column_summary}",
-        "metadata": {"filepath": filepath, "type": "data_schema", "sheet": sheet_name},
+        "metadata": {"filepath": filepath, "type": "data_schema", "sheet": sheet_name or "(csv)"},
     }
     return stats, chunk
 
