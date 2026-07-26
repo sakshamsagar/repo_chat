@@ -1,0 +1,11 @@
+streamlit
+GitPython
+sqlparse
+nbformat
+sentence-transformers
+chromadb
+groq
+Pillow
+transformers
+torch
+python-dotenv
