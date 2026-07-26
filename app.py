@@ -65,9 +65,18 @@ st.caption("Ask anything about a GitHub repository — stats, code, docs, or ima
 with st.sidebar:
     st.header("⚙️ Setup")
 
-    api_key = os.environ.get("GROQ_API_KEY", "")
+    def _get_api_key():
+        key = os.environ.get("GROQ_API_KEY", "")
+        if key:
+            return key
+        try:
+            return st.secrets.get("GROQ_API_KEY", "")
+        except Exception:
+            return ""
+
+    api_key = _get_api_key()
     if not api_key:
-        st.error("No GROQ_API_KEY found in .env file.")
+        st.error("No GROQ_API_KEY found. Add it to your .env file (local) or Secrets (Streamlit Cloud).")
 
     # Using a form suppresses Streamlit's "Press Enter to apply" hint,
     # since Enter now submits the form directly instead of just editing
